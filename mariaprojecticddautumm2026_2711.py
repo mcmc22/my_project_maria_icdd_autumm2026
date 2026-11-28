@@ -1,13 +1,15 @@
 #before running: python -m pip install colorama
-#libraries I use: random, json, colorama
+#libraries I use: random, json, colorama, datetime
 #I want to choose a random message when the task was done on time or if it was done after its deadline
 import random
 #I want to save the tasks in a file
 import json
 #I want to show the messages in green or red
-from colorama import Fore, Style, just_fix_windows_console
+from colorama import Fore, Style, just_fix_windows_console 
 #this makes the colors work on Windows
 just_fix_windows_console()
+#i want to show the real date
+from datetime import date
 #I try to load the tasks that I saved before. if the file does not exist yet, or it is empty or damaged, I start with an empty list
 try:
     file = open("home_tasks.json", "r")
@@ -42,6 +44,19 @@ def save_tasks():
     file = open("home_tasks.json", "w")
     json.dump(tasks, file)
     file.close()
+
+#I define a function that asks for a date and gives it back
+#def ask_date():
+    #answer = False
+    #while answer == False:
+        #try:
+           # day = int(input("Day (number): "))
+           # month = int(input("Month (number from 1 to 12): "))
+            #year = int(input("Year: "))
+            #result = date(year, month, day)
+            #answer = True
+        #xcept ValueError:
+            #print("That date does not exist. Please try again!")
 
 doing = True
 
